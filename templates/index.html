@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Readmission Predictor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>🏥 Hospital Readmission Prediction</h1>
+
+            <p class="subtitle">
+                AI-powered patient risk prediction system
+            </p>
+
+            <form action="/predict" method="POST">
+
+                <div class="input-group">
+                    <label>Patient Age</label>
+                    <input
+                        type="number"
+                        name="age"
+                        placeholder="Enter patient age"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Time In Hospital (Days)</label>
+                    <input
+                        type="number"
+                        name="time_in_hospital"
+                        placeholder="Hospital stay duration"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Medications</label>
+                    <input
+                        type="number"
+                        name="num_medications"
+                        placeholder="Enter medication count"
+                        required
+                    >
+                </div>
+
+                <button type="submit">
+                    Predict Risk
+                </button>
+
+            </form>
+
+            {% if prediction_text %}
+            <div class="result-card">
+                <h2>{{ prediction_text }}</h2>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>
